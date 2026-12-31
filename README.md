@@ -68,7 +68,7 @@
 
 ### 關於喚醒延遲 (防休眠機制)
 Render 免費方案在 15 分鐘無人使用後會進入休眠。為避免第一位學生刷卡時遇到 50 秒的喚醒延遲：
-強烈建議使用免費服務 [cron-job.org](https://cron-job.org/)，設定每 **14 分鐘** 對 `https://wenhuacheckin.onrender.com/static/swipe.html` 發送一次 GET 請求，確保伺服器 24 小時保持清醒。
+強烈建議使用免費服務 [cron-job.org](https://cron-job.org/)，設定每 **14 分鐘** 對 `https://wenhuacheckin.onrender.com/api/timetable` 發送一次 GET 請求，確保伺服器 24 小時保持清醒。此網址會同時查詢資料庫，可降低 Supabase 免費專案因閒置而被暫停的風險（`/static/swipe.html` 只是靜態頁面，不會連線資料庫）。
 
 ---
 
